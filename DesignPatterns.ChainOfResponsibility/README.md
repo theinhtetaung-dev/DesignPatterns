@@ -1,14 +1,41 @@
 # Chain of Responsibility Design Pattern
 
-## What is Chain of Responsibility Pattern?
-The **Chain of Responsibility** is a behavioral pattern that passes a request through ordered handlers until one handles it.
+## What Is It?
 
-## How and When to Use
-Teller, manager, and director handlers approve increasing limits. Use it for approval flows, middleware, validation, and support escalation.
+Chain of Responsibility sends a request through a list of handlers until one handles it.
+
+## When to Use
+
+Use it for approval, validation, middleware, or support levels.
 
 | Pros | Cons |
-| :--- | :--- |
-| Sender does not need to know the final handler. | A request may reach the end unhandled. |
+| --- | --- |
+| The sender does not need to know the final handler. | A request may reach the end without being handled. |
 
-## Testing Project Flow
-`Program.cs` builds the approval chain and submits three withdrawal amounts that stop at different handlers.
+## System Architecture
+
+```mermaid
+classDiagram
+    Approver <|-- TellerApprover
+    Approver <|-- ManagerApprover
+    Approver <|-- DirectorApprover
+    TellerApprover --> ManagerApprover : next
+    ManagerApprover --> DirectorApprover : next
+```
+
+## Example Flow
+
+The program sends three withdrawal amounts through teller, manager, and director approval levels.
+
+## Functional Flow
+
+```mermaid
+flowchart TD
+    A[Send amount to Teller] --> B{Within teller limit?}
+    B -- Yes --> C[Teller approves]
+    B -- No --> D{Within manager limit?}
+    D -- Yes --> E[Manager approves]
+    D -- No --> F{Within director limit?}
+    F -- Yes --> G[Director approves]
+    F -- No --> H[Board approval required]
+```

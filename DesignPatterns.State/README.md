@@ -1,14 +1,38 @@
 # State Design Pattern
 
-## What is State Pattern?
-The **State** is a behavioral pattern that lets an object change behavior when its internal state changes.
+## What Is It?
 
-## How and When to Use
-A transfer delegates processing to pending, processing, and completed state objects. Use it when large conditionals depend on lifecycle state.
+State changes an object's behavior when its current state changes.
+
+## When to Use
+
+Use it when behavior depends on a lifecycle state and large condition blocks are growing.
 
 | Pros | Cons |
-| :--- | :--- |
-| Localizes state behavior and transitions. | Small workflows may gain unnecessary classes. |
+| --- | --- |
+| Keeps each state's behavior in one class. | A small flow may not need many state classes. |
 
-## Testing Project Flow
-Three `Process()` calls advance the transfer and demonstrate completed-state behavior.
+## System Architecture
+
+```mermaid
+classDiagram
+    MoneyTransfer --> ITransferState : current state
+    ITransferState <|.. PendingState
+    ITransferState <|.. ProcessingState
+    ITransferState <|.. CompletedState
+    PendingState ..> ProcessingState : changes to
+    ProcessingState ..> CompletedState : changes to
+```
+
+## Example Flow
+
+The program calls `Process()` three times. The transfer moves from pending to processing to completed.
+
+## Functional Flow
+
+```mermaid
+flowchart LR
+    A[Pending] -->|Process| B[Processing]
+    B -->|Process| C[Completed]
+    C -->|Process| C
+```

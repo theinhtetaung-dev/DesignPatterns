@@ -1,14 +1,36 @@
 # Strategy Design Pattern
 
-## What is Strategy Pattern?
-The **Strategy** is a behavioral pattern that places interchangeable algorithms behind one interface.
+## What Is It?
 
-## How and When to Use
-`TransferFeeCalculator` switches between local and international fee algorithms at runtime. Use it when behavior varies independently from its client.
+Strategy puts different algorithms behind one interface so they can be changed at runtime.
+
+## When to Use
+
+Use it when one task has several ways to calculate or process a result.
 
 | Pros | Cons |
-| :--- | :--- |
-| Removes algorithm conditionals and supports runtime selection. | Clients must understand available strategies. |
+| --- | --- |
+| Removes large algorithm condition blocks. | The client must choose a strategy. |
 
-## Testing Project Flow
-The same calculator evaluates an amount using two fee strategies.
+## System Architecture
+
+```mermaid
+classDiagram
+    TransferFeeCalculator --> ITransferFeeStrategy : uses
+    ITransferFeeStrategy <|.. LocalTransferFee
+    ITransferFeeStrategy <|.. InternationalTransferFee
+```
+
+## Example Flow
+
+The calculator first uses the local fee strategy. The program then changes it to the international fee strategy and calculates again.
+
+## Functional Flow
+
+```mermaid
+flowchart LR
+    A[Create calculator] --> B[Set local strategy]
+    B --> C[Calculate local fee]
+    C --> D[Set international strategy]
+    D --> E[Calculate international fee]
+```

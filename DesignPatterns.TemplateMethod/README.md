@@ -1,14 +1,35 @@
 # Template Method Design Pattern
 
-## What is Template Method Pattern?
-The **Template Method** is a behavioral pattern that defines an algorithm skeleton while subclasses customize selected steps.
+## What Is It?
 
-## How and When to Use
-`TransferProcess.Execute()` fixes the workflow; local and international transfers override fee and sending steps. Use it for workflows with a stable order and variable details.
+Template Method defines the fixed order of a process. Subclasses change selected steps.
+
+## When to Use
+
+Use it when several workflows share the same steps but implement some steps differently.
 
 | Pros | Cons |
-| :--- | :--- |
-| Reuses the common algorithm and controls step order. | Inheritance couples subclasses to the template. |
+| --- | --- |
+| Reuses the common process order. | Subclasses are tied to the base class. |
 
-## Testing Project Flow
-The sample executes local and international workflows; the latter also adds a KYC validation step.
+## System Architecture
+
+```mermaid
+classDiagram
+    TransferProcess <|-- LocalTransfer
+    TransferProcess <|-- InternationalTransfer
+```
+
+## Example Flow
+
+The program runs local and international transfers. Both use the same step order, while the international transfer adds a KYC check.
+
+## Functional Flow
+
+```mermaid
+flowchart LR
+    A[Execute transfer] --> B[Validate]
+    B --> C[Calculate fee]
+    C --> D[Send money]
+    D --> E[Notify customer]
+```

@@ -1,14 +1,36 @@
 # Flyweight Design Pattern
 
-## What is Flyweight Pattern?
-The **Flyweight** is a structural pattern that saves memory by sharing immutable, repeating state across many objects.
+## What Is It?
 
-## How and When to Use
-The factory caches currency and symbol data while each call supplies its own amount and branch. Use it when an application holds a very large number of similar objects.
+Flyweight saves memory by sharing data that many objects use.
+
+## When to Use
+
+Use it when the program creates many similar objects with repeated, fixed data.
 
 | Pros | Cons |
-| :--- | :--- |
-| Reduces duplicate memory usage. | Shared and unique state must be separated carefully. |
+| --- | --- |
+| Reduces repeated memory use. | Shared and unique data must stay separate. |
 
-## Testing Project Flow
-Three amounts use only two shared `CurrencyFormatter` instances, as shown by the final cache count.
+## System Architecture
+
+```mermaid
+classDiagram
+    Program --> CurrencyFormatterFactory
+    CurrencyFormatterFactory o-- CurrencyFormatter : caches
+```
+
+## Example Flow
+
+Three amounts use MMK and USD formatters. The second MMK request reuses the formatter already in the cache.
+
+## Functional Flow
+
+```mermaid
+flowchart TD
+    A[Request currency formatter] --> B{In cache?}
+    B -- Yes --> C[Return shared formatter]
+    B -- No --> D[Create and cache formatter]
+    D --> C
+    C --> E[Print amount and branch]
+```

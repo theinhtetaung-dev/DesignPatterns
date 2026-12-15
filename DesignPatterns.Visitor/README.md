@@ -1,14 +1,40 @@
 # Visitor Design Pattern
 
-## What is Visitor Pattern?
-The **Visitor** is a behavioral pattern that adds operations to an object structure without changing its element classes.
+## What Is It?
 
-## How and When to Use
-Account types accept a monthly-fee visitor with type-specific calculations. Use it when element types are stable but new cross-cutting operations are frequent.
+Visitor adds an operation to existing object types without putting that operation inside them.
+
+## When to Use
+
+Use it when object types rarely change but new operations are added often.
 
 | Pros | Cons |
-| :--- | :--- |
-| New operations can be added without modifying elements. | Adding a new element type changes every visitor. |
+| --- | --- |
+| Adds new operations without changing account classes. | A new account type changes every visitor. |
 
-## Testing Project Flow
-One visitor calculates different fees for saving and business accounts through double dispatch.
+## System Architecture
+
+```mermaid
+classDiagram
+    IAccount <|.. SavingAccount
+    IAccount <|.. BusinessAccount
+    IAccountVisitor <|.. MonthlyFeeVisitor
+    SavingAccount --> IAccountVisitor : Accept
+    BusinessAccount --> IAccountVisitor : Accept
+```
+
+## Example Flow
+
+Saving and business accounts accept the same monthly fee visitor. The visitor runs a different fee calculation for each account type.
+
+## Functional Flow
+
+```mermaid
+flowchart TD
+    A[Loop through accounts] --> B[Account accepts visitor]
+    B --> C{Account type}
+    C -- Saving --> D[Visit SavingAccount]
+    C -- Business --> E[Visit BusinessAccount]
+    D --> F[Calculate and print fee]
+    E --> F
+```

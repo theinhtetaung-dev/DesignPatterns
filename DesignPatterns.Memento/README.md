@@ -1,14 +1,38 @@
 # Memento Design Pattern
 
-## What is Memento Pattern?
-The **Memento** is a behavioral pattern that captures object state so it can be restored without exposing internal fields.
+## What Is It?
 
-## How and When to Use
-`TransferDraft` creates an immutable snapshot and `DraftHistory` stores it. Use it for undo, drafts, checkpoints, and rollback.
+Memento saves an object's state so the state can be restored later.
+
+## When to Use
+
+Use it for undo, drafts, checkpoints, or rollback.
 
 | Pros | Cons |
-| :--- | :--- |
-| Preserves encapsulation during state restoration. | Many snapshots can consume substantial memory. |
+| --- | --- |
+| Restores state without exposing internal fields. | Many saved states can use more memory. |
 
-## Testing Project Flow
-The sample saves a valid draft, makes an accidental edit, and restores the saved values.
+## System Architecture
+
+```mermaid
+classDiagram
+    TransferDraft ..> TransferMemento : creates and restores
+    DraftHistory o-- TransferMemento : stores
+    Program --> TransferDraft
+    Program --> DraftHistory
+```
+
+## Example Flow
+
+The program saves a correct transfer draft, makes a wrong change, and restores the saved values.
+
+## Functional Flow
+
+```mermaid
+flowchart LR
+    A[Set draft values] --> B[Create memento]
+    B --> C[Save in history]
+    C --> D[Change draft by mistake]
+    D --> E[Undo from history]
+    E --> F[Restore draft]
+```

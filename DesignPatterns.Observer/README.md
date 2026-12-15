@@ -1,18 +1,38 @@
 # Observer Design Pattern
 
-## What is Observer Pattern?
+## What Is It?
 
-The **Observer** is a behavioral pattern that defines a one-to-many subscription relationship. When the subject changes, every registered observer is notified without depending on concrete notification classes.
+Observer notifies many subscribed objects when one object changes.
 
-## How and When to Use
+## When to Use
 
-The sample contains a `BankAccount` subject, an `IAccountObserver` contract, and SMS and email observers. Use Observer for event notifications, UI updates, and cases where subscribers must be attached or removed at runtime.
+Use it for events, notifications, or UI updates.
 
 | Pros | Cons |
-| :--- | :--- |
-| Publishers and subscribers remain loosely coupled. | Notification order and error handling require care. |
-| Subscribers can be added without changing the publisher. | Forgotten subscriptions can cause memory leaks. |
+| --- | --- |
+| Subscribers can be added without changing the publisher. | Old subscriptions can cause memory problems. |
 
-## Testing Project Flow
+## System Architecture
 
-`Program.cs` registers two observers. Deposit and withdrawal operations automatically send the same account event to both.
+```mermaid
+classDiagram
+    BankAccount o-- IAccountObserver : subscribers
+    IAccountObserver <|.. SmsNotifier
+    IAccountObserver <|.. EmailNotifier
+```
+
+## Example Flow
+
+SMS and email observers subscribe to a bank account. A deposit or withdrawal sends the same update to both observers.
+
+## Functional Flow
+
+```mermaid
+flowchart TD
+    A[Subscribe SMS and email] --> B[Change account balance]
+    B --> C{Withdrawal has enough balance?}
+    C -- No --> D[Create failure message]
+    C -- Yes --> E[Create balance message]
+    D --> F[Notify every observer]
+    E --> F
+```

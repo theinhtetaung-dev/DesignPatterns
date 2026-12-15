@@ -1,14 +1,47 @@
 # Abstract Factory Design Pattern
 
-## What is Abstract Factory Pattern?
-The **Abstract Factory** is a creational pattern that creates families of related objects without exposing their concrete classes.
+## What Is It?
 
-## How and When to Use
-`IBankingUiFactory` creates matching login and transfer views for mobile or web. Use it when products must be used as a compatible family and the client should be platform-independent.
+Abstract Factory creates a group of related objects without naming their exact classes.
+
+## When to Use
+
+Use it when objects must belong to the same family, such as mobile or web screens.
 
 | Pros | Cons |
-| :--- | :--- |
-| Keeps product families consistent and client code decoupled. | Adding a new product type changes every factory. |
+| --- | --- |
+| Keeps related objects together. | Adding a new object type changes every factory. |
 
-## Testing Project Flow
-`Program.cs` builds the same banking application with mobile and web factories and renders each related view family.
+## System Architecture
+
+```mermaid
+classDiagram
+    class IBankingUiFactory
+    class MobileBankingFactory
+    class WebBankingFactory
+    class ILoginView
+    class ITransferView
+    class BankingApplication
+    IBankingUiFactory <|.. MobileBankingFactory
+    IBankingUiFactory <|.. WebBankingFactory
+    MobileBankingFactory ..> ILoginView : creates mobile view
+    MobileBankingFactory ..> ITransferView : creates mobile view
+    WebBankingFactory ..> ILoginView : creates web view
+    WebBankingFactory ..> ITransferView : creates web view
+    BankingApplication --> IBankingUiFactory
+```
+
+## Example Flow
+
+The program creates one mobile application and one web application. Each factory gives the application a matching login view and transfer view.
+
+## Functional Flow
+
+```mermaid
+flowchart LR
+    A[Choose mobile or web factory] --> B[Create BankingApplication]
+    B --> C[Create matching login view]
+    B --> D[Create matching transfer view]
+    C --> E[Render views]
+    D --> E
+```

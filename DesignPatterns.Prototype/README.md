@@ -1,14 +1,36 @@
 # Prototype Design Pattern
 
-## What is Prototype Pattern?
-The **Prototype** is a creational pattern that creates new objects by copying an existing configured object.
+## What Is It?
 
-## How and When to Use
-`TransferTemplate.Clone()` copies scalar values and creates a new tags list. Use it when setup is expensive or many objects begin from the same configuration.
+Prototype creates a new object by copying an existing object.
+
+## When to Use
+
+Use it when setup is costly or many objects start with the same values.
 
 | Pros | Cons |
-| :--- | :--- |
-| Avoids repeated initialization. | Deep and shallow copy rules require care. |
+| --- | --- |
+| Avoids repeated setup. | Copying nested data needs care. |
 
-## Testing Project Flow
-`Program.cs` clones a salary template, customizes the copy, and shows that its mutable tags do not change the original.
+## System Architecture
+
+```mermaid
+classDiagram
+    class TransferTemplate { +Clone() TransferTemplate }
+    TransferTemplate ..> TransferTemplate : creates copy
+    Program --> TransferTemplate
+```
+
+## Example Flow
+
+The program clones a salary template. It changes the copy's name and tags without changing the original tags.
+
+## Functional Flow
+
+```mermaid
+flowchart LR
+    A[Create salary template] --> B[Call Clone]
+    B --> C[Copy values and tags list]
+    C --> D[Change the copy]
+    D --> E[Print original and copy]
+```
